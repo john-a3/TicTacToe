@@ -29,6 +29,8 @@ public class TicTacToeGame {
             pos = convert(position);
         }
 
+        input.close();
+
         return pos;
     }
 
