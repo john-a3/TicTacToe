@@ -29,8 +29,6 @@ public class TicTacToeGame {
             pos = convert(position);
         }
 
-        input.close();
-
         return pos;
     }
 
@@ -40,6 +38,7 @@ public class TicTacToeGame {
 
     public void playTicTacToe(int human) {
         TicTacToeBoard board = new TicTacToeBoard();
+        ExpertTicTacToeGame expert = new ExpertTicTacToeGame();
         if (human == 1) {
             this.human = 1;
             this.computer = -1;
@@ -55,7 +54,7 @@ public class TicTacToeGame {
             if (board.winner() == this.human || board.tie()) {
                 break;
             }
-            board.setPosition(bestMoveByPlayer(board, computer), this.computer);
+            board.setPosition(expert.bestMoveByPlayer(board, computer), this.computer);
         }
 
         board.print();
