@@ -30,12 +30,10 @@ public class ExpertTicTacToeGame extends TicTacToeGame {
 
     @Override
     public int bestMoveByPlayer(TicTacToeBoard board, int player) {
-        // maybe use a hash map
         int lastTie = -1;
         for (int i = 0; i < 9; i++) {
             if (board.getPosition(i+1) == 0) {
                 int result = evaluateMove(board, player, i+1);
-                //System.out.println(result);
 
                 if (result == 1) {
                     return i+1;
